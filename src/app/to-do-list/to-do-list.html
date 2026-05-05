@@ -1,0 +1,95 @@
+<!-- SIMPLE TODO LIST -->
+<div class="todo-card simple-todo">
+  <h1 class="todo-title">TO-DO LIST</h1>
+
+  <ul class="todo-list">
+    @for (task of myList(); track task) {
+      <li class="todo-item">
+        <span class="task-text">{{ task }}</span>
+      </li>
+    }
+  </ul>
+</div>
+
+<!-- OBJECT BASED TODO -->
+<div class="todo-card">
+  <h1 class="todo-title">OBJECT TO-DO LIST</h1>
+
+  <!-- Input -->
+  <div class="todo-input-group">
+    <input
+      type="text"
+      class="form-control todo-input"
+      placeholder="Enter new task"
+      [value]="newTask()"
+      (input)="onTaskInput($event)"
+    />
+
+    <button class="btn btn-success add-btn" (click)="addObjTask()">Add Task</button>
+  </div>
+
+  <!-- List -->
+  <ul class="todo-list">
+    @for (task of myObjList(); track task.id) {
+      <li class="todo-item">
+        <div class="task-info">
+          <strong>{{ task.taskName }}</strong>
+
+          @if (!task.isCompleted) {
+            <span class="status pending">In Progress</span>
+          } @else {
+            <span class="status completed">Completed</span>
+          }
+        </div>
+
+        <div class="task-actions">
+          <button (click)="toggleStatus(task.id)" class="btn btn-info btn-sm">Toggle</button>
+
+          <button (click)="deleteObjTask(task.id)" class="btn btn-danger btn-sm">Delete</button>
+        </div>
+      </li>
+    }
+  </ul>
+</div>
+
+<!-- PRACTICE TODO -->
+<div class="todo-card">
+  <h1 class="todo-title">PRACTICE TO-DO LIST</h1>
+
+  <div class="todo-input-group">
+    <input
+      type="text"
+      class="form-control todo-input"
+      placeholder="Enter new task"
+      (input)="newTitleHandler($event)"
+      [value]="newTitle()"
+    />
+
+    <button class="btn btn-success add-btn" (click)="addNewTask()">Add New Task</button>
+  </div>
+
+  <ul class="todo-list">
+    @for (task of myObjList(); track task.id) {
+      <li class="todo-item">
+        <div class="task-info">
+          <span><strong>ID:</strong> {{ task.id }}</span>
+          <span><strong>Name:</strong> {{ task.taskName }}</span>
+
+          @if (!task.isCompleted) {
+            <span class="status pending">In Progress</span>
+          } @else {
+            <span class="status completed">Completed</span>
+          }
+        </div>
+
+        <div class="task-actions">
+          <button (click)="toggleStatus(task.id)" class="btn btn-info btn-sm">Update Status</button>
+
+          <button (click)="deleteObjTask(task.id)" class="btn btn-danger btn-sm">Delete</button>
+        </div>
+      </li>
+    } @empty {
+      <li class="empty-state">No task found in the list</li>
+    }
+  </ul>
+</div>

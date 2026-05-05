@@ -1,0 +1,78 @@
+<h1>employee-component works!</h1>
+
+<!-- Sigals Working -->
+<h1>Signals</h1>
+<h3>Normal Property: {{ developerName }}</h3>
+<h3>Signal Property: {{ developerAge() }}</h3>
+
+<!-- Event Binding -->
+<button (click)="developerAgeChanged()" type="button" class="btn btn-primary">
+  Change Developer Age
+</button>
+<button (click)="updateCounter()" type="button" class="btn btn-primary">Update Counter</button>
+<h3>Counter: {{ counter() }}</h3>
+
+<h1>Current Area: {{ area() }}</h1>
+<button (click)="findArea()" type="button" class="btn btn-primary">Find Area</button>
+
+<!-- Counter App Start -->
+<div class="counter-app">
+  <h1 class="app-title">Counter App</h1>
+
+  <div class="button-group">
+    <button (click)="incrementCounter()" type="button" class="btn btn-primary">
+      Increase Counter
+    </button>
+
+    <!-- enable only when the counter is greater than 0 -->
+    <button
+      (click)="resetCounter()"
+      [disabled]="counter() === 0"
+      type="button"
+      class="btn btn-danger"
+    >
+      Reset Counter
+    </button>
+
+    <!-- we can also disable the button when the counter is 0 -->
+    <button
+      (click)="decrementCounter()"
+      [disabled]="counter() === 0"
+      type="button"
+      class="btn btn-info"
+    >
+      Decrease Counter
+    </button>
+  </div>
+
+  <div class="counter-display">
+    <h2>
+      Counter: <span class="counter-value">{{ counter() }}</span>
+    </h2>
+  </div>
+</div>
+<!-- Counter App End -->
+
+<!-- User Input App -->
+<div class="input-app">
+  <h1 class="section-title">User Input App</h1>
+
+  <h2 class="typing-text">
+    User Typing...
+    <span class="username-value">{{ username() }}</span>
+  </h2>
+
+  <input
+    type="text"
+    class="form-control username-input"
+    [value]="username()"
+    name="username"
+    id="username"
+    (input)="userNameHandler($event)"
+    placeholder="Enter your name"
+  />
+  <!-- [value]="username()" it means show the current signal value inside input field -->
+  <div class="button-group">
+    <button (click)="resetUsername()" type="button" class="btn btn-danger">Reset Username</button>
+  </div>
+</div>

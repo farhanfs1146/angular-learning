@@ -1,0 +1,350 @@
+<h1>login-component works!</h1>
+
+<!-- Event Binding Approach using button click -->
+<!-- first define the (eventName)="methodName()" -->
+<!--it means when button is clicked then login() method will be called  -->
+<button (click)="login()" type="button" class="btn btn-primary">Login Now</button>
+<br /><br />
+<!-- similar way we can use event binding using button click -->
+<!-- on-change event binding -->
+<input
+  type="text"
+  class="form-control"
+  (change)="login()"
+  placeholder="Enter you name"
+  name="username"
+  id="username"
+/>
+<br /><br />
+
+<!-- on-click event binding -->
+<button (click)="incrementCounter()" type="button" class="btn btn-primary">
+  Increment Counter
+</button>
+<button (click)="decrementCounter()" type="button" class="btn btn-primary">
+  Decrement Counter
+</button>
+<button (click)="resetCounter()" type="button" class="btn btn-primary">Reset Counter</button>
+<h2>Counter: {{ counter }}</h2>
+
+<br /><br /><br />
+
+<!-- further events -->
+
+<!-- on-input event binding can be used to get the value of an input field realtime changes -->
+<input
+  type="user"
+  name="user"
+  id="user"
+  (input)="inputHandler($event)"
+  placeholder="Enter your name"
+/>
+
+<!-- to get event name or say which type of event gets triggered -->
+<input
+  type="text"
+  name="abc"
+  id="abc"
+  (input)="inputHandler2($event.type)"
+  placeholder="Enter your name"
+/>
+
+<!-- event binding using dropdown change -->
+<select name="gender" id="gender" (change)="inputHandler($event)">
+  <option value="male">Male</option>
+  <option value="female">Female</option>
+  <option value="other">Other</option>
+</select>
+<!-- <button>Login</button> -->
+
+<!-- blur event binding -->
+<input
+  type="text"
+  name="user"
+  id="user"
+  (blur)="inputHandler($event)"
+  placeholder="Enter your name"
+/>
+<!-- focus event binding -->
+<input
+  type="text"
+  name="user"
+  id="user"
+  (focus)="inputHandler($event)"
+  placeholder="Enter your name"
+/>
+<!-- keys event binding -->
+<input
+  type="text"
+  name="user"
+  id="user"
+  (keydown)="inputHandler($event)"
+  placeholder="Enter your name"
+/>
+<!-- paste event binding -->
+<input
+  type="text"
+  name="user"
+  id="user"
+  (paste)="inputHandler($event)"
+  placeholder="Enter your name"
+/>
+<!-- cut event binding -->
+<input
+  type="text"
+  name="user"
+  id="user"
+  (cut)="inputHandler($event)"
+  placeholder="Enter your name"
+/>
+<!-- copy event binding -->
+<input
+  type="text"
+  name="user"
+  id="user"
+  (copy)="inputHandler($event)"
+  placeholder="Enter your name"
+/>
+<!-- submit event binding -->
+<input
+  type="text"
+  name="user"
+  id="user"
+  (submit)="inputHandler($event)"
+  placeholder="Enter your name"
+/>
+<!-- change event binding -->
+<input
+  type="text"
+  name="user"
+  id="user"
+  (change)="inputHandler($event)"
+  placeholder="Enter your name"
+/>
+<!-- reset event binding -->
+<input
+  type="text"
+  name="user"
+  id="user"
+  (reset)="inputHandler($event)"
+  placeholder="Enter your name"
+/>
+<!-- load event binding -->
+<input
+  type="text"
+  name="user"
+  id="user"
+  (load)="inputHandler($event)"
+  placeholder="Enter your name"
+/>
+<!-- mouseover event binding -->
+<input
+  type="text"
+  name="user"
+  id="user"
+  (mouseover)="inputHandler($event)"
+  placeholder="Enter your name"
+/>
+<!-- mouseout event binding -->
+<input
+  type="text"
+  name="user"
+  id="user"
+  (mouseout)="inputHandler($event)"
+  placeholder="Enter your name"
+/>
+<!-- mousemove event binding -->
+<input
+  type="text"
+  name="user"
+  id="user"
+  (mousemove)="inputHandler($event)"
+  placeholder="Enter your name"
+/>
+
+<!-- on click will update the data of developer name -->
+<button (click)="updateData('Updated Developer Name')" type="button" class="btn btn-primary">
+  Update Data
+</button>
+<input type="text" name="developerName" id="developerName" value="{{ developerName }}" />
+
+<!-- In this way we can use multiple components in a single page or another page/component -->
+<!-- <app-employee-component></app-employee-component>
+<app-complaints-component></app-complaints-component> -->
+
+<!-- Now we will use conditional statements -->
+<!-- Login Screen -->
+<!-- You must use input event binding. -->
+<div class="login-screen">
+  <h1 class="login-title">Login Now</h1>
+
+  <div class="login-form">
+    <input
+      type="text"
+      class="form-control login-input"
+      placeholder="Enter your name"
+      name="username"
+      id="username"
+      [value]="email()"
+      (input)="emailHandler($event)"
+    />
+
+    <input
+      type="password"
+      class="form-control login-input"
+      placeholder="Enter your password"
+      name="password"
+      id="password"
+      [value]="pasword()"
+      (input)="passwordHandler($event)"
+    />
+
+    <button (click)="loginProcess()" type="button" class="btn btn-primary login-btn">
+      Login Now
+    </button>
+    <!-- logout button as well -->
+    <!-- also disable the logout button when user is not logged in -->
+    <button
+      (click)="logoutProcess()"
+      [disabled]="!loginStatus()"
+      type="button"
+      class="btn btn-danger login-btn"
+    >
+      Logout Now
+    </button>
+  </div>
+
+  <div class="welcome-screen">
+    @if (loginStatus()) {
+      <h1 class="welcome-title">Welcome, Successfully logged in, {{ email() }} User!</h1>
+    } @else {
+      <h2>You Currently Log-Out</h2>
+    }
+  </div>
+</div>
+
+<!-- Now we will use conditional statements TOPIC: 2 ) which is multiple conditional statements -->
+<div class="application-status">
+  <!-- event binding using dropdown change -->
+  <select
+    name="applicatoin-status"
+    id="applicatoin-status"
+    (change)="applicationStatusHandler($event)"
+  >
+    <option value="pending">Pending</option>
+    <option value="under_review">Under Review</option>
+    <option value="approved">Approved</option>
+    <option value="rejected">Rejected</option>
+    <option value="other">Other</option>
+  </select>
+
+  <!-- <h1>Application Status</h1> -->
+  @if (applicationStatus() == 'pending') {
+    <h1>Application is in Pending State</h1>
+  } @else if (applicationStatus() == 'under_review') {
+    <h1>Application is Under Review by our IT Team</h1>
+  } @else if (applicationStatus() == 'approved') {
+    <h1>Application is Approved by our IT Team</h1>
+  } @else if (applicationStatus() == 'rejected') {
+    <h1>Application is Rejected by our IT Team</h1>
+  } @else {
+    <h1>Application is not received to our IT Team</h1>
+  }
+</div>
+
+<!-- Loops inside Angular html file -->
+<ul>
+  <li><h1>Card Numbers Array Using For Loop</h1></li>
+  @for (cardNumber of cardNumbers2(); track cardNumber) {
+    <!-- track cardNumber means also track the index or assign with unique key/number -->
+    <li>Card Number: {{ cardNumber }}</li>
+  }
+</ul>
+
+<ul>
+  <li><h1>Users Array Using For Loop</h1></li>
+  @for (userApplication of usersOfApplication2(); track usersOfApplication) {
+    <!-- track cardNumber means also track the index or assign with unique key/number -->
+    <!-- we can use index property to get the index -->
+    <!-- There are many propeties to further use inside loop as well -->
+    <!-- also like $even, $odd etc. -->
+    @if ($first) {
+      <li style="color: rgb(231, 231, 226); background-color: rgb(72, 73, 73)">
+        Welcome, Admin {{ userApplication.name }}
+      </li>
+    }
+    @if ($last) {
+      <li style="color: rgb(241, 241, 138); background-color: rgb(72, 73, 73)">
+        Welcome, Special Guest {{ userApplication.name }}
+      </li>
+    }
+    @if (!$first) {
+      <li style="color: rgb(231, 231, 226); background-color: rgb(72, 73, 73)">
+        Welcome, User {{ userApplication.name }}
+      </li>
+    }
+    <li style="color: brown; background-color: aquamarine">Index Number: {{ $index + 1 }}</li>
+    <li>User Id: {{ userApplication.id }}</li>
+    <li>User Name: {{ userApplication.name }}</li>
+    <li>User Email: {{ userApplication.email }}</li>
+    <li>User Password: {{ userApplication.password }}</li>
+  }
+</ul>
+
+<!-- Switch Statement with cases in Angular -->
+<div class="switch-case-statement">
+  <h1>Application Status using Switch Statement</h1>
+  @switch (applicationStatus()) {
+    @case ('pending') {
+      <h1 style="color: bisque; background-color: black">Application is in Pending State</h1>
+    }
+    @case ('under_review') {
+      <h1 style="color: rgb(53, 52, 52); background-color: rgb(241, 239, 239)">
+        Application is Under Review by our IT Team
+      </h1>
+    }
+    @case ('approved') {
+      <h1 style="color: rgb(201, 5, 5); background-color: rgb(104, 218, 75)">
+        Application is Approved by our IT Team
+      </h1>
+    }
+    @case ('rejected') {
+      <h1 style="color: rgb(201, 5, 5); background-color: rgb(18, 19, 18)">
+        Application is Rejected by our IT Team
+      </h1>
+    }
+    @default {
+      <h1 style="color: rgb(231, 225, 225); background-color: rgb(18, 19, 18)">
+        Application is not received to our IT Team
+      </h1>
+    }
+  }
+</div>
+
+<!-- Two way binding -->
+<!-- ng model and ng form in Angular -->
+<div>
+  <h1>Angular ng model and ng form using two way binding</h1>
+  <h2>
+    Due to using ng model we use both feature at the same time which is property binding and event
+    binding
+  </h2>
+  <h2>User Age: {{ userAge() }}</h2>
+  <input type="text" name="twowaybinding" id="twowaybinding" [(ngModel)]="userAge" />
+  <!-- what does double braces [()] means -->
+  <!-- this is short hand two achieve two way binding first bracket is property binding and second is event binding -->
+</div>
+
+<!-- We can also build two way binding using event binding -->
+<div>
+  <h1>Without Angular ng model two way binding</h1>
+  <h2>We have to use event binding & property binding separately to achieve two way binding</h2>
+  <h2>User Age: {{ userAge() }}</h2>
+  <input
+    type="text"
+    name="twowaybinding"
+    id="twowaybinding"
+    [value]="userAge()"
+    (input)="userAgeHandler($event)"
+  />
+</div>

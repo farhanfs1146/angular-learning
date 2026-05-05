@@ -1,0 +1,82 @@
+/* this css will be used to style the buttons in the project and project will consider it as a global css */
+/* we have to make runnablein/register the prject in the angular.json file  */
+/* now i registered the project as like "styles": [
+              "src/styles.css",
+              "src/btns.css"
+            ] */
+
+/* style the buttons */
+.btn{
+    margin: 10px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    background-color: #007BFF;
+    color: #fff;
+    font-size: 16px;
+}
+
+.btn-success{
+    background-color: #28a745;
+}
+
+.btn-success:hover{
+    background-color: #218838;
+}
+
+.btn-danger{
+    background-color: #dc3545;
+}
+
+.btn-danger:hover{
+    background-color: #c82333;
+}
+
+.btn-warning{
+    background-color: #ffc107;
+}
+
+.btn-warning:hover{
+    background-color: #e0a800;
+}
+
+.btn-info{
+    background-color: #17a2b8;
+}
+
+.btn-info:hover{
+    background-color: #138496;
+}
+
+.btn-primary{
+    background-color: #007BFF;
+}
+
+.btn-primary:hover{
+    background-color: #0069d9;
+}
+
+.btn-secondary{
+    background-color: #6c757d;
+}
+
+.btn-secondary:hover{
+    background-color: #545b62;
+}
+
+.btn-light{
+    background-color: #f8f9fa;
+}
+
+.btn-light:hover{
+    background-color: #e2e6ea;
+}
+
+.btn-dark{
+    background-color: #343a40;
+}
+
+.btn-dark:hover{
+    background-color: #23272b;
+}

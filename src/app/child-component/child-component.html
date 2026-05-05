@@ -1,0 +1,17 @@
+<h1 class="heading">child-component works!</h1>
+<!-- We will get or recieve the data from parent component to this child component -->
+<h2>We will get or recieve the data from parent component to this child component</h2>
+<!-- we will get or recieve the data from parent component to this child component -->
+<h1>I am Parent Data used & transfer in Child Component: {{ childData }}</h1>
+
+<h1>Users from parent component Dynamically & through loop</h1>
+<ul>
+  <li>User Name: {{ user }}</li>
+</ul>
+
+<!-- Add Data from child component to parent component -->
+<input type="text" name="username11" id="username11" (input)="getUserName($event)" />
+
+<button (click)="addUserToParentUsers($event)" type="button" class="btn btn-primary">
+  Add User To Parent Users
+</button>
